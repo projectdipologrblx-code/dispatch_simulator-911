@@ -1,0 +1,10 @@
+{
+  "name": "Dispatch Simulator: 911",
+  "short_name": "Dispatch 911",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#101820",
+  "description": "Single-player local emergency dispatch simulation set in Manila.",
+  "icons": []
+}

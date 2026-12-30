@@ -1,0 +1,193 @@
+[
+ {
+  "id": "mpd-ps1",
+  "name": "MPD Police Station 1: Raxabago (Balut)",
+  "agency": "PNP-MPD",
+  "address": "Raxabago St, Tondo",
+  "lat": 14.62107,
+  "lng": 120.96798,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://mapcarta.com/N4707124891"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Name from an NCRPO page about three years old."
+ },
+ {
+  "id": "mpd-ps2",
+  "name": "MPD Police Station 2: Moriones",
+  "agency": "PNP-MPD",
+  "address": "Morga cor. Nolasco Sts, Tondo",
+  "lat": null,
+  "lng": null,
+  "coordinateStatus": "unavailable",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://police.contactnumbersph.com/tag/manila-police-district/"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Name from an NCRPO page about three years old."
+ },
+ {
+  "id": "mpd-ps3",
+  "name": "MPD Police Station 3: Central Market",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": 14.6173,
+  "lng": 120.98546,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://mapcarta.com/W935860280"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Mapped as Santa Cruz Police Station, A.H. Lacson Ave; NCRPO calls PS3 Central Market."
+ },
+ {
+  "id": "mpd-ps4",
+  "name": "MPD Police Station 4: Sampaloc",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": 14.6063,
+  "lng": 121.00237,
+  "coordinateStatus": "conflicting",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://mapcarta.com/W313324049",
+   "https://www.openstreetmap.org/way/313324049",
+   "http://wikimapia.org/1122716/Manila-Police-District-Sampaloc-Police-Station-PS-4"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "OSM point on G. Tuazon St used. Wikimapia places it about 2 km away."
+ },
+ {
+  "id": "mpd-ps5",
+  "name": "MPD Police Station 5: Ermita",
+  "agency": "PNP-MPD",
+  "address": "Conflicting listings: Katigbak Drive or United Nations Ave",
+  "lat": 14.58209,
+  "lng": 120.97346,
+  "coordinateStatus": "conflicting",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://mapcarta.com/W542700242"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Name from an NCRPO page about three years old."
+ },
+ {
+  "id": "mpd-ps6",
+  "name": "MPD Police Station 6: Sta. Ana",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": 14.58244,
+  "lng": 121.01201,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://mapcarta.com/W303264393"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Name from an NCRPO page about three years old."
+ },
+ {
+  "id": "mpd-ps7",
+  "name": "MPD Police Station 7: Jose Abad Santos",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": 14.60737,
+  "lng": 120.97542,
+  "coordinateStatus": "conflicting",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://mapcarta.com/W354488610"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Map labels this both Police Station 2 and Jose Abad Santos station."
+ },
+ {
+  "id": "mpd-ps8",
+  "name": "MPD Police Station 8: Sta. Mesa",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": 14.60221,
+  "lng": 121.01217,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://ncrpo.pnp.gov.ph/manila-police-district/",
+   "https://mapcarta.com/N11085853531"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Name from an NCRPO page about three years old."
+ },
+ {
+  "id": "mpd-ps9",
+  "name": "MPD Police Station 9: Malate",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "coordinateStatus": "unavailable",
+  "phone": null,
+  "sources": [
+   "https://police.contactnumbersph.com/tag/manila-police-district/"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Old directory."
+ },
+ {
+  "id": "mpd-ps10",
+  "name": "MPD Police Station 10: Pandacan",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": 14.59071,
+  "lng": 121.00931,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://police.contactnumbersph.com/tag/manila-police-district/",
+   "https://mapcarta.com/N11049327939"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Old directory."
+ },
+ {
+  "id": "mpd-ps11",
+  "name": "MPD Police Station 11: Meisic",
+  "agency": "PNP-MPD",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "coordinateStatus": "unavailable",
+  "phone": null,
+  "sources": [
+   "https://police.contactnumbersph.com/tag/manila-police-district/"
+  ],
+  "checkedOn": "2026-12-30",
+  "notes": "Old directory."
+ },
+ {
+  "id": "mpd-hq",
+  "name": "Manila Police District Headquarters",
+  "agency": "PNP-MPD",
+  "address": "United Nations Avenue",
+  "lat": 14.58366,
+  "lng": 120.98628,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://mapcarta.com/W128969885",
+   "https://en.wikipedia.org/wiki/Manila_Police_District"
+  ],
+  "checkedOn": "2026-12-30"
+ }
+]

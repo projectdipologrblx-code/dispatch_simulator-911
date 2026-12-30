@@ -1,0 +1,532 @@
+{
+  "dataset_name": "Manila Fire Stations and Volunteer Fire Brigades",
+  "dataset_version": "0.1.0",
+  "generated_date": "2026-12-30",
+  "geographic_scope": {
+    "city": "Manila",
+    "region": "Metro Manila",
+    "country": "Philippines"
+  },
+  "purpose": "Reference locations for a single-player emergency dispatch simulation. Not an operational dispatch directory.",
+  "coordinate_format": "WGS84 decimal degrees; latitude then longitude",
+  "important_caveats": [
+    "Coordinates are map-reference points and may represent a mapped building or feature centroid, not the vehicle bay or public entrance.",
+    "A mapped location does not prove that an organization is currently active, staffed, equipped, or available for dispatch.",
+    "Do not infer current vehicle counts, crew sizes, apparatus types, response areas, or readiness from old OpenStreetMap tags or third-party listings.",
+    "Some entries have no coordinates because the available sources did not provide a sufficiently grounded coordinate pair. Do not geocode by guessing.",
+    "Before using this dataset for real-world emergency decisions, confirm every entry with the relevant BFP office or organization."
+  ],
+  "sources_and_method": [
+    {
+      "name": "OpenStreetMap data surfaced through Mapcarta and GeoView",
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped feature names, feature identifiers, and coordinates where available."
+    },
+    {
+      "name": "Philippines Streets / OpenAlfa Manila services directory",
+      "url": "https://philippines-streets.openalfa.com/manila/services",
+      "use": "Cross-reference of station and brigade names, street addresses, and some public phone listings."
+    },
+    {
+      "name": "Local and third-party station references",
+      "url": "https://465manila.wordpress.com/fire-station/",
+      "use": "Supplementary address and contact cross-checks; not treated as official confirmation."
+    }
+  ],
+  "records": [
+    {
+      "id": "bfp_tondo",
+      "name": "Tondo Fire Station",
+      "agency": "Bureau of Fire Protection",
+      "agency_type": "government",
+      "district": "Tondo",
+      "address": "Ortega Street, Tondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.60762,
+        "longitude": 120.96656
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "way",
+        "id": 161306411
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "medium",
+      "notes": "Coordinates are from the mapped fire-station feature. Public directory listings also identify Tondo Fire Station; verify current entrance/address with BFP before operational use.",
+      "sources": [
+        "https://mapcarta.com/W161306411",
+        "https://ph.near-place.com/fire_station-nearby-bfp-tondo-fire-station-ortega-street-tondo-manila"
+      ]
+    },
+    {
+      "id": "bfp_intramuros",
+      "name": "Intramuros Fire Station",
+      "agency": "Bureau of Fire Protection",
+      "agency_type": "government",
+      "district": "Intramuros",
+      "address": "Andres Soriano Avenue, Intramuros, Manila, 1002 Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.5922,
+        "longitude": 120.97218
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "way",
+        "id": 331777156
+      },
+      "phone": "+63 2 5301 1101",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "BFP operator and Manila Fire District network are recorded in the mapped feature.",
+      "sources": [
+        "https://mapcarta.com/W331777156",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "bfp_arroceros",
+      "name": "Arroceros Fire Sub-station",
+      "agency": "Bureau of Fire Protection",
+      "agency_type": "government",
+      "district": "Ermita / Arroceros",
+      "address": "Mayor Antonio J. Villegas Road, Ermita, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.59318,
+        "longitude": 120.98191
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "way",
+        "id": 179251359
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Public directories identify this as an Arroceros BFP sub-station.",
+      "sources": [
+        "https://mapcarta.com/W179251359",
+        "https://philippines-streets.openalfa.com/manila/services",
+        "https://465manila.wordpress.com/fire-station/"
+      ]
+    },
+    {
+      "id": "bfp_malacanang",
+      "name": "Malacañang Fire Station",
+      "agency": "Bureau of Fire Protection",
+      "agency_type": "government",
+      "district": "San Miguel",
+      "address": "Jose P. Laurel Street, San Miguel, Manila, 1005 Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.59304,
+        "longitude": 120.99269
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "way",
+        "id": 179222147
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "medium",
+      "notes": "Address and district cross-referenced with public directory; exact street frontage should be field-checked.",
+      "sources": [
+        "https://mapcarta.com/W179222147",
+        "https://philippines-streets.openalfa.com/manila/services",
+        "https://www.globgov.com/PH/Manila/683338901525910/Community-Fire-Auxiliary-Group--Malaca%C3%B1ang-Fire-Station"
+      ]
+    },
+    {
+      "id": "bfp_paco",
+      "name": "Paco Fire Sub-Station",
+      "agency": "Bureau of Fire Protection",
+      "agency_type": "government",
+      "district": "Paco",
+      "address": "San Marcelino Street, Paco, Manila, 1007 Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.58059,
+        "longitude": 120.98823
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "way",
+        "id": 416495999
+      },
+      "phone": "+63 2 8525 4714",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Public listings identify the Paco BFP sub-station at San Marcelino Street.",
+      "sources": [
+        "https://mapcarta.com/W416495999",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "bfp_san_nicolas",
+      "name": "San Nicolas Fire Station",
+      "agency": "Bureau of Fire Protection",
+      "agency_type": "government",
+      "district": "San Nicolas",
+      "address": "296 San Fernando Street corner Madrid Street, San Nicolas, Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.59722,
+        "longitude": 120.97028
+      },
+      "coordinate_source": "Published map coordinates",
+      "osm": null,
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "medium",
+      "notes": "Coordinates and BFP ownership are listed in a public station reference; confirm against current BFP mapping.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/San_Nicolas_Fire_Station",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "bfp_santa_mesa",
+      "name": "Santa Mesa Fire Station",
+      "agency": "Bureau of Fire Protection",
+      "agency_type": "government",
+      "district": "Santa Mesa",
+      "address": "Ramon Magsaysay Boulevard corner Hipodromo Street, Barangay 629, Santa Mesa, Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.60185,
+        "longitude": 121.00843
+      },
+      "coordinate_source": "WorldPlaces public map listing",
+      "osm": null,
+      "phone": "+63 2 716 6426",
+      "verification_status": "third_party_coordinates",
+      "confidence": "medium",
+      "notes": "Coordinate source is a third-party directory rather than an official BFP source.",
+      "sources": [
+        "https://manila.worldplaces.me/review/52213793-sta-mesa-fire-station-bfp-ncr.html",
+        "https://465manila.wordpress.com/fire-station/"
+      ]
+    },
+    {
+      "id": "vfb_arranque",
+      "name": "Arranque Volunteer Fire Brigade",
+      "agency": "Arranque Volunteer Fire Brigade",
+      "agency_type": "volunteer",
+      "district": "Santa Cruz / Binondo area",
+      "address": "799 Zacateros Street, Santa Cruz, Manila, 1003 Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.60256,
+        "longitude": 120.97792
+      },
+      "coordinate_source": "OpenStreetMap via GeoView",
+      "osm": {
+        "type": "node",
+        "id": 2321605392
+      },
+      "phone": "+63 2 8733 5378",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Map record includes operator Barangay 300; public business listing gives the street address and contact number. Do not infer current apparatus or staffing from map tags.",
+      "sources": [
+        "https://ph.geoview.info/arranque_fire_brigade%2C2321605392n",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_binondo_paco",
+      "name": "Binondo Paco Fire Search and Rescue Brigade",
+      "agency": "East Binondo Volunteer Fire Prevention Association",
+      "agency_type": "volunteer",
+      "district": "Binondo",
+      "address": "Norberto Ty Street, Binondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.60073,
+        "longitude": 120.97521
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709529
+      },
+      "phone": "+63 2 382 4181",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Mapcarta identifies the operator as East Binondo Volunteer Fire Prevention Association.",
+      "sources": [
+        "https://mapcarta.com/N4214709529",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_paco",
+      "name": "Paco Volunteer Fire Brigade",
+      "agency": "Paco Volunteer Fire Brigade",
+      "agency_type": "volunteer",
+      "district": "Paco / Ermita vicinity",
+      "address": "Santo Sepulcro Street, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.57952,
+        "longitude": 120.99763
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4985870621
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "medium",
+      "notes": "Mapcarta categorizes it as a fire station; verify the brigade's current operating status and exact administrative district.",
+      "sources": [
+        "https://mapcarta.com/N4985870621",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_chinatown",
+      "name": "Chinatown Volunteers",
+      "agency": "Chinatown Volunteers",
+      "agency_type": "volunteer",
+      "district": "Binondo",
+      "address": "Tomas Pinpin Street, Binondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.59976,
+        "longitude": 120.97698
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709526
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "medium",
+      "notes": "Mapped as a fire station and commonly referred to as Chinatown VFB; formal registered organization name not confirmed.",
+      "sources": [
+        "https://mapcarta.com/N4214709526",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_central_tondo",
+      "name": "Central Tondo Volunteer Fire Brigade",
+      "agency": "LPG Marketers Association (LPGMA)",
+      "agency_type": "volunteer",
+      "district": "Tondo",
+      "address": "Franco Street, Tondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.61262,
+        "longitude": 120.96751
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709525
+      },
+      "phone": "+63 2 255 9034",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Operator is listed as LPGMA in the map record.",
+      "sources": [
+        "https://mapcarta.com/N4214709525",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_dagupan",
+      "name": "Dagupan Volunteer Fire Brigade",
+      "agency": "Dagupan Volunteer Fire Brigade",
+      "agency_type": "volunteer",
+      "district": "Tondo",
+      "address": "Dagupan Street, Tondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.61123,
+        "longitude": 120.97258
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta / GeoView",
+      "osm": {
+        "type": "node",
+        "id": 4214709527
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Public map data contains old capacity tags; these are intentionally not imported as current staffing or vehicle inventory.",
+      "sources": [
+        "https://mapcarta.com/N4214709527",
+        "https://ph.geoview.info/dagupan_volunteer_fire_brigade%2C4214709527n",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_west_tondo",
+      "name": "West Tondo Volunteer Brigade",
+      "agency": "West Tondo Volunteer Brigade",
+      "agency_type": "volunteer",
+      "district": "Tondo",
+      "address": "Mayhaligue Street, Tondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.61046,
+        "longitude": 120.97492
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709551
+      },
+      "phone": "+63 2 252 5754",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Address and public contact number are also present in a Manila services directory.",
+      "sources": [
+        "https://mapcarta.com/N4214709551",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_north_tondo",
+      "name": "North Tondo Volunteers",
+      "agency": "North Tondo Fire Volunteer, Inc.",
+      "agency_type": "volunteer",
+      "district": "Tondo",
+      "address": "1915 Capulong Street, Tondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.61975,
+        "longitude": 120.9694
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709539
+      },
+      "phone": "+63 917 623 6838",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Mapped operator name is North Tondo Fire Volunteer, Inc.",
+      "sources": [
+        "https://mapcarta.com/N4214709539",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_ogt",
+      "name": "Ongpin-Gandara-Tetuan Volunteer Fire Brigade",
+      "agency": "OGT Fire Volunteer",
+      "agency_type": "volunteer",
+      "district": "Binondo / Santa Cruz vicinity",
+      "address": "S. Padilla Street, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.60031,
+        "longitude": 120.97721
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4174135491
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "Map record identifies operator as OGT Fire Volunteer and lists 24/7 opening hours; current readiness is not verified.",
+      "sources": [
+        "https://mapcarta.com/N4174135491",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_new_market",
+      "name": "New Market Volunteer Fire Brigade",
+      "agency": "New Market Merchants Fire Prevention Unit",
+      "agency_type": "volunteer",
+      "district": "Tondo",
+      "address": "Albuquerque Street, Tondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.6073,
+        "longitude": 120.96811
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709536
+      },
+      "phone": "+63 2 245 0273",
+      "verification_status": "mapped_location_found",
+      "confidence": "medium",
+      "notes": "Public directory supplies the organization name and contact; coordinate page identifies the mapped feature.",
+      "sources": [
+        "https://mapcarta.com/N4214709536",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_hometown",
+      "name": "Hometown Volunteer",
+      "agency": "Hometown Volunteer Fire Brigade Inc.",
+      "agency_type": "volunteer",
+      "district": "Binondo",
+      "address": "Soler Street, Binondo, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.60423,
+        "longitude": 120.97582
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709531
+      },
+      "phone": null,
+      "verification_status": "mapped_location_found",
+      "confidence": "medium",
+      "notes": "Mapped as a fire station; current operating status and formal registration should be independently confirmed.",
+      "sources": [
+        "https://mapcarta.com/N4214709531",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_setba",
+      "name": "Manila Setba Volunteer Fire Brigade",
+      "agency": "Manila Setba Volunteer Fire Brigade",
+      "agency_type": "volunteer",
+      "district": "Santa Cruz",
+      "address": "2144 Severino Reyes Street, Santa Cruz, Manila, Metro Manila, Philippines",
+      "coordinates": {
+        "latitude": 14.62028,
+        "longitude": 120.98104
+      },
+      "coordinate_source": "OpenStreetMap via Mapcarta",
+      "osm": {
+        "type": "node",
+        "id": 4214709535
+      },
+      "phone": "+63 921 281 6600",
+      "verification_status": "mapped_location_found",
+      "confidence": "high",
+      "notes": "OSM feature is mapped as amenity=fire_station; phone and address appear in public directory.",
+      "sources": [
+        "https://mapcarta.com/N4214709535",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    },
+    {
+      "id": "vfb_dj_zone31",
+      "name": "Manila DJ Zone 31 Volunteer Fire Brigade",
+      "agency": "Manila DJ Zone 31 Volunteer Fire Brigade",
+      "agency_type": "volunteer",
+      "district": "Santa Cruz",
+      "address": "1447 Doroteo Jose Street, Santa Cruz, Manila, Metro Manila, Philippines",
+      "coordinates": null,
+      "coordinate_source": null,
+      "osm": {
+        "type": "node",
+        "id": 4214709534
+      },
+      "phone": "+63 2 522 2222",
+      "verification_status": "address_found_coordinates_not_included",
+      "confidence": "medium",
+      "notes": "Address is cross-listed by Mapcarta and local directory; coordinates omitted rather than guessed.",
+      "sources": [
+        "https://mapcarta.com/N4214709534",
+        "https://philippines-streets.openalfa.com/manila/services"
+      ]
+    }
+  ]
+}

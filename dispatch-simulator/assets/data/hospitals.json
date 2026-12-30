@@ -1,0 +1,135 @@
+[
+ {
+  "id": "hosp-ommc",
+  "name": "Ospital ng Maynila Medical Center",
+  "agency": "hospital",
+  "address": "Quirino Ave cor. Roxas Blvd, Malate",
+  "lat": 14.56386,
+  "lng": 120.98643,
+  "coordinateStatus": "cross_checked",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ospital_ng_Maynila_Medical_Center",
+   "https://mapcarta.com/W122383431"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": true
+ },
+ {
+  "id": "hosp-jrrmmc",
+  "name": "Jose R. Reyes Memorial Medical Center",
+  "agency": "hospital",
+  "address": "San Lazaro Compound, Rizal Ave, Santa Cruz",
+  "lat": 14.61399,
+  "lng": 120.9822,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jos%C3%A9_R._Reyes_Memorial_Medical_Center",
+   "https://en.wikipedia.org/wiki/List_of_hospitals_in_the_Philippines"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": null
+ },
+ {
+  "id": "hosp-pgh",
+  "name": "Philippine General Hospital",
+  "agency": "hospital",
+  "address": "Taft Avenue, Ermita",
+  "lat": 14.57798,
+  "lng": 120.98621,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_hospitals_in_the_Philippines",
+   "https://mapcarta.com/N5536774523"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": null,
+  "notes": "Point is mapped as a memorial feature, not the emergency entrance."
+ },
+ {
+  "id": "hosp-gabmmc",
+  "name": "Gat Andres Bonifacio Memorial Medical Center",
+  "agency": "hospital",
+  "address": "8001 Delpan St, Tondo",
+  "lat": 14.6011,
+  "lng": 120.96488,
+  "coordinateStatus": "cross_checked",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_hospitals_in_the_Philippines",
+   "https://mapcarta.com/W161306530",
+   "http://wikimapia.org/619420/Gat-Andres-Bonifacio-Memorial-Medical-Center"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": null
+ },
+ {
+  "id": "hosp-tondo-mc",
+  "name": "Tondo Medical Center",
+  "agency": "hospital",
+  "address": "Honorio Lopez Blvd, Balut, Tondo",
+  "lat": 14.63502,
+  "lng": 120.96307,
+  "coordinateStatus": "cross_checked",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_hospitals_in_the_Philippines",
+   "https://mapcarta.com/W578433431",
+   "https://www.wikidata.org/wiki/Q7820805"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": null
+ },
+ {
+  "id": "hosp-ospital-tondo",
+  "name": "Ospital ng Tondo",
+  "agency": "hospital",
+  "address": "Jose Abad Santos Ave, Tondo",
+  "lat": 14.626,
+  "lng": 120.97831,
+  "coordinateStatus": "cross_checked",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_hospitals_in_the_Philippines",
+   "https://mapcarta.com/W786370974",
+   "https://www.waze.com/live-map/directions/ospital-ng-tondo-jose-abad-santos-manila?to=place.w.79298706.792855991.2619191"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": null
+ },
+ {
+  "id": "hosp-jjasgh",
+  "name": "Justice Jose Abad Santos General Hospital",
+  "agency": "hospital",
+  "address": "Numancia St, Binondo",
+  "lat": 14.59744,
+  "lng": 120.97201,
+  "coordinateStatus": "cross_checked",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_hospitals_in_the_Philippines",
+   "https://mapcarta.com/W161306364",
+   "https://wikimapia.org/17208980/Justice-Jose-Abad-Santos-General-Hospital"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": null
+ },
+ {
+  "id": "hosp-ospital-sampaloc",
+  "name": "Ospital ng Sampaloc",
+  "agency": "hospital",
+  "address": "677 Geronimo St, Sampaloc",
+  "lat": 14.60784,
+  "lng": 120.99672,
+  "coordinateStatus": "mapped_single_source",
+  "phone": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_hospitals_in_the_Philippines",
+   "https://mapcarta.com/W127202854"
+  ],
+  "checkedOn": "2026-12-30",
+  "emergencyDepartment": null
+ }
+]
