@@ -6,7 +6,10 @@
   <meta name="theme-color" content="#101820">
   <meta name="description" content="Dispatch Simulator 911 — a local single-player emergency dispatch simulation set in Manila.">
   <title>Dispatch Simulator: 911</title>
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/map-markers.css">
 </head>
@@ -21,7 +24,7 @@
   <main class="workspace">
     <aside class="panel calls-panel">
       <div class="panel-head"><div><span class="eyebrow">OPERATIONS</span><h2>Call queue</h2></div><span class="count" id="callCount">0</span></div>
-      <div class="toolbar"><button class="primary" id="newCallBtn">＋ New call</button><button id="saveBtn">Save</button></div>
+      <div class="toolbar"><button class="primary" id="newCallBtn" disabled>＋ New call</button><button id="saveBtn" disabled>Save</button></div>
       <div id="callList" class="call-list"></div>
       <div class="panel-foot"><span class="live-dot"></span> Local simulation active</div>
     </aside>
@@ -59,15 +62,15 @@
   <div id="toast" class="toast" role="status"></div>
   <dialog id="callDialog">
     <form method="dialog" id="callForm">
-      <div class="dialog-head"><div><span class="eyebrow">INCOMING REPORT</span><h2>Create emergency call</h2></div><button class="icon-btn" value="cancel">✕</button></div>
+      <div class="dialog-head"><div><span class="eyebrow">INCOMING REPORT</span><h2>Create emergency call</h2></div><button type="button" class="icon-btn" aria-label="Close" data-close>✕</button></div>
       <label>Incident type<select id="newType"><option value="fire">Structural fire</option><option value="medical">Medical emergency</option><option value="collision">Road collision</option><option value="rescue">Rescue</option><option value="flood">Flooding</option><option value="hazmat">Hazardous material</option></select></label>
       <label>Reported location<input id="newLocation" value="Tondo, Manila" maxlength="100" required></label>
       <label>Caller information<textarea id="newDescription" rows="3">Caller reports an emergency and requests assistance.</textarea></label>
       <label>Initial severity<select id="newSeverity"><option>Low</option><option selected>Moderate</option><option>High</option><option>Critical</option></select></label>
-      <div class="dialog-actions"><button value="cancel">Cancel</button><button id="createCallBtn" class="primary" value="default">Create call</button></div>
+      <div class="dialog-actions"><button type="button" data-close>Cancel</button><button id="createCallBtn" class="primary" value="default">Create call</button></div>
     </form>
   </dialog>
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin="anonymous"></script>
   <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

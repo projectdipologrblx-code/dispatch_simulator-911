@@ -1,5 +1,5 @@
 const DB_NAME="dispatch-simulator-911", DB_VERSION=1, STORE="state";
 export async function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-export async function saveState(state){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(state,"campaign");tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>reject(tx.error);});}
+export async function saveState(state){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(state,"campaign");tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=tx.onabort=()=>reject(tx.error);});}
 export async function loadState(){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get("campaign");req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>reject(req.error);});}
 export async function requestPersistence(){if(navigator.storage?.persist){try{return await navigator.storage.persist()}catch{return false}}return false;}

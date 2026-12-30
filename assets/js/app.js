@@ -5,12 +5,13 @@ import {saveState,loadState,requestPersistence} from "./storage.js";
 import {createMap} from "./map.js";
 import {planRoute,startTrip,positionAt,meters,TIME_SCALE} from "./movement.js";
 const $=id=>document.getElementById(id);
-let stations=[],canSave=true,incidents=[],units=[],selectedIncident=null,selectedUnit=null,radio=[];
+let stations=[],canSave=true,incidents=[],units=[],selectedIncident=null,selectedUnit=null,radio=[],ready=false;
+const cleared=new WeakSet(); // entries hidden by "Clear view" (still saved)
 const mapUI=createMap();
 const now=()=>new Date().toLocaleTimeString("en-PH",{hour12:false});
 function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
 function log(sender,message,player=false){radio.unshift({time:now(),sender,message,player});radio=radio.slice(0,80);renderRadio();}
-function renderRadio(){$("radioLog").innerHTML=radio.map(r=>`<div class="radio-entry ${r.player?"player":""}"><span class="radio-time">${r.time}</span><b>${escapeHTML(r.sender)}</b><span>${escapeHTML(r.message)}</span></div>`).join("");}
+function renderRadio(){$("radioLog").innerHTML=radio.filter(r=>!cleared.has(r)).map(r=>`<div class="radio-entry ${r.player?"player":""}"><span class="radio-time">${r.time}</span><b>${escapeHTML(r.sender)}</b><span>${escapeHTML(r.message)}</span></div>`).join("");}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderCalls(){$("callCount").textContent=incidents.filter(i=>i.status!=="Closed").length;$("callList").innerHTML=incidents.filter(i=>i.status!=="Closed").map(i=>`<button class="call-card ${selectedIncident===i.id?"selected":""}" data-id="${i.id}"><div class="card-top"><strong>${escapeHTML(i.title)}</strong><span class="tag ${i.severity.toLowerCase()}">${i.severity}</span></div><p>${escapeHTML(i.location)} • ${i.id}</p><span class="muted">${i.status} · ${i.type.toUpperCase()}</span></button>`).join("")||'<div class="empty-state">No active calls. Create a new emergency report.</div>';document.querySelectorAll(".call-card").forEach(b=>b.onclick=()=>selectIncident(b.dataset.id));}
 const current=()=>incidents.find(x=>x.id===selectedIncident);
@@ -24,23 +25,24 @@ function drawRoutes(){mapUI.drawRoutes(units.filter(u=>u.trip).map(u=>positionAt
 function selectIncident(id){selectedIncident=id;selectedUnit=null;renderCalls();renderUnits();renderDetails();const i=incidents.find(x=>x.id===id);mapUI.map.flyTo({center:[i.lng,i.lat],zoom:14});}
 function renderMap(){mapUI.drawStations(stations,stationHTML);mapUI.drawUnits(units);mapUI.drawIncidents(incidents,selectIncident);}
 function snapshot(){return {fleetVersion:FLEET_VERSION,incidents,units,radio,selectedIncident};}
-async function persist(quiet){if(!canSave)return toast("Saving is off: the existing save could not be read. Reload to retry.");try{await saveState(snapshot());if(quiet!==true)toast("Campaign saved locally");}catch(e){toast("Save failed: "+e.message)}}
-function makeIncident(type,location,description,severity){const spots=[{lng:120.9765,lat:14.6132},{lng:120.982,lat:14.5818},{lng:120.993,lat:14.6001},{lng:120.968,lat:14.598},{lng:120.985,lat:14.606}];const p=spots[Math.floor(Math.random()*spots.length)];const n=1000+Math.floor(Math.random()*8999);return{id:"INC-"+n,type,title:({fire:"Reported structural fire",medical:"Medical emergency",collision:"Road collision",rescue:"Rescue request",flood:"Flooding report",hazmat:"Hazardous material report"})[type],location,description,severity,lng:p.lng+(Math.random()-.5)*.004,lat:p.lat+(Math.random()-.5)*.004,status:"Open",createdAt:Date.now(),progress:0};}
+async function persist(quiet){if(!ready)return;if(!canSave)return toast("Saving is off: the existing save could not be read. Reload to retry.");try{await saveState(snapshot());if(quiet!==true)toast("Campaign saved locally");}catch(e){toast("Save failed: "+e.message)}}
+function makeIncident(type,location,description,severity){const spots=[{lng:120.9765,lat:14.6132},{lng:120.982,lat:14.5818},{lng:120.993,lat:14.6001},{lng:120.968,lat:14.598},{lng:120.985,lat:14.606}];const p=spots[Math.floor(Math.random()*spots.length)];let n;do n=1000+Math.floor(Math.random()*8999);while(incidents.some(x=>x.id==="INC-"+n));return{id:"INC-"+n,type,title:({fire:"Reported structural fire",medical:"Medical emergency",collision:"Road collision",rescue:"Rescue request",flood:"Flooding report",hazmat:"Hazardous material report"})[type],location,description,severity,lng:p.lng+(Math.random()-.5)*.004,lat:p.lat+(Math.random()-.5)*.004,status:"Open",createdAt:Date.now(),progress:0};}
 $("newCallBtn").onclick=()=>$("callDialog").showModal();
-$("callForm").addEventListener("submit",e=>{if(e.submitter?.id!=="createCallBtn")return;e.preventDefault();const i=makeIncident($("newType").value,$("newLocation").value,$("newDescription").value,$("newSeverity").value);incidents.unshift(i);log("CALL TAKER",`New ${i.type} report received for ${i.location}. Initial severity: ${i.severity}.`);$("callDialog").close();selectIncident(i.id);renderMap();persist();});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("callDialog").close());
+$("callForm").addEventListener("submit",e=>{e.preventDefault();if(!ready)return;const i=makeIncident($("newType").value,$("newLocation").value,$("newDescription").value,$("newSeverity").value);incidents.unshift(i);log("CALL TAKER",`New ${i.type} report received for ${i.location}. Initial severity: ${i.severity}.`);$("callDialog").close();selectIncident(i.id);renderMap();persist();});
 const eta=t=>Math.max(1,Math.round(t.seconds/60));
 const via=t=>t.road?"by road":"straight-line estimate, routing unavailable";
 function refresh(){renderCalls();renderUnits();renderDetails();renderMap();}
-$("dispatchBtn").onclick=async()=>{const i=incidents.find(x=>x.id===selectedIncident),u=units.find(x=>x.id===selectedUnit);if(!i||!u||u.status!=="Available")return;u.status="Responding";u.incidentId=i.id;i.status="Dispatched";log("DISPATCH",`${u.name}, respond to ${i.location} for ${i.title}. Acknowledge.`);refresh();await send(u,i);};
+$("dispatchBtn").onclick=async()=>{const i=incidents.find(x=>x.id===selectedIncident),u=units.find(x=>x.id===selectedUnit);if(!i||!u||u.status!=="Available")return;u.status="Responding";u.incidentId=i.id;if(i.status==="Open")i.status="Dispatched";log("DISPATCH",`${u.name}, respond to ${i.location} for ${i.title}. Acknowledge.`);refresh();await send(u,i);};
 async function send(u,i){const plan=await planRoute([u.lng,u.lat],[i.lng,i.lat]);if(u.incidentId!==i.id||u.status!=="Responding")return;u.trip=startTrip(plan);u.trip.startedAt+=u.turnout*1000/TIME_SCALE;log(u.name,`Copy. En route to ${i.location}, ETA about ${eta(plan)} min (${via(plan)}).`);refresh();persist(true);}
 async function recall(u){const home=u.home;u.status="Returning";delete u.incidentId;delete u.trip;const plan=await planRoute([u.lng,u.lat],[home.lng,home.lat]);u.trip=startTrip(plan);log(u.name,`Returning to station, about ${eta(plan)} min.`);refresh();persist(true);}
 $("closeIncidentBtn").onclick=()=>{const i=incidents.find(x=>x.id===selectedIncident);if(!i)return;i.status="Closed";log("DISPATCH",`${i.id} closed. Assigned units return to station.`);units.filter(u=>u.incidentId===i.id).forEach(recall);refresh();persist();};
-function tick(){let changed=false,moving=false;for(const u of units){if(!u.trip)continue;moving=true;const p=positionAt(u.trip);u.lng=p.lng;u.lat=p.lat;if(!p.done)continue;delete u.trip;changed=true;if(u.status==="Responding"){u.status="On scene";const i=incidents.find(x=>x.id===u.incidentId);if(i){i.status="On scene";log(u.name,`On scene at ${i.location}. Conducting initial assessment.`);requestResources(i,u.name);}}else{u.status="Available";log(u.name,"Back at station and available.");}}if(moving){mapUI.drawUnits(units);drawRoutes();}if(changed){refresh();persist(true);}}
-$("radioForm").onsubmit=e=>{e.preventDefault();const msg=$("radioInput").value.trim();if(!msg)return;log("DISPATCH",msg,true);$("radioInput").value="";persist();};
-$("clearRadioBtn").onclick=()=>{$("radioLog").innerHTML="";};
+function tick(){let changed=false,moving=false;for(const u of units){if(!u.trip)continue;moving=true;const p=positionAt(u.trip);u.lng=p.lng;u.lat=p.lat;if(!p.done)continue;delete u.trip;changed=true;if(u.status==="Responding"){u.status="On scene";const i=incidents.find(x=>x.id===u.incidentId);if(i){i.status="On scene";log(u.name,`On scene at ${i.location}. Conducting initial assessment.`);requestResources(i,u.name);}}else{u.status="Available";if(u.home){u.lng=u.home.lng;u.lat=u.home.lat;}log(u.name,"Back at station and available.");}}if(moving){mapUI.drawUnits(units);drawRoutes();}if(changed){refresh();persist(true);}}
+$("radioForm").onsubmit=e=>{e.preventDefault();if(!ready)return;const msg=$("radioInput").value.trim();if(!msg)return;log("DISPATCH",msg,true);$("radioInput").value="";persist();};
+$("clearRadioBtn").onclick=()=>{radio.forEach(r=>cleared.add(r));renderRadio();};
 $("saveBtn").onclick=persist;
-$("fitBtn").onclick=()=>mapUI.fit(stations.filter(s=>s.lat!=null));
-$("layerBtn").onclick=()=>toast(mapUI.toggleStreets()?"Street overlay on":"Satellite only");
+$("fitBtn").onclick=()=>mapUI.fit(units.filter(u=>u.lat!=null));
+$("layerBtn").onclick=()=>toast(!mapUI.available?"Map unavailable":mapUI.toggleStreets()?"Street overlay on":"Satellite only");
 $("menuBtn").onclick=()=>toast(`Saved on this device. Travel runs at ${TIME_SCALE}x.`);
 $("clock").textContent=now();setInterval(()=>$("clock").textContent=now(),1000);
 async function init(){
@@ -48,12 +50,14 @@ async function init(){
  try{stations=await loadStations();}catch(e){canSave=false;$("loading")?.remove();toast(e.message+". Reload while online.");return;}
  const current_=saved?.fleetVersion===FLEET_VERSION;
  incidents=saved?.incidents??structuredClone(seedIncidents);units=current_?saved.units:buildUnits(stations);
- if(saved&&!current_){incidents.forEach(i=>{if(i.status!=="Closed")i.status="Open";});radio=[];}radio=saved?.radio??[];if(saved&&!current_)log("SYSTEM","Station roster updated. Open incidents need units dispatched again.");selectedIncident=saved?.selectedIncident??null;
+ radio=saved?.radio??[];if(saved&&!current_){incidents.forEach(i=>{if(i.status!=="Closed")i.status="Open";});radio=[];}if(saved&&!current_)log("SYSTEM","Station roster updated. Open incidents need units dispatched again.");selectedIncident=saved?.selectedIncident??null;
  if(!saved)log("SYSTEM","Manila dispatch console online. Local campaign initialized.");
  // Saves from the first build, or closed mid-routing, can hold units with no trip.
  for(const u of units){if(u.trip)continue;const i=incidents.find(x=>x.id===u.incidentId);if(u.status==="Responding"&&i)send(u,i);else if(u.status==="Returning")recall(u);}
  refresh();renderRadio();mapUI.map.once("load",drawRoutes);setInterval(tick,500);requestPersistence();
- loadPlaces(t=>{const el=$("loadingText");if(el)el.textContent=t;}).then(mapUI.drawPlaces).catch(()=>toast("Hospital and police data unavailable")).finally(()=>$("loading")?.remove());
+ ready=true;$("newCallBtn").disabled=$("saveBtn").disabled=false;$("loading")?.remove();
+ // Optional reference points load in the background so third-party services never block play.
+ loadPlaces(mapUI.drawPlaces).catch(()=>toast("Hospital and police data unavailable"));
 }
 init();
 if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
