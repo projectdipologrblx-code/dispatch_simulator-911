@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "dispatch-simulator-911",
-  "compatibility_date": "2026-12-22",
+  "compatibility_date": "2026-12-30",
   // Static assets only: no Worker script and no bindings.
   // The app lives at the repository root; .assetsignore keeps non-app files private.
   "assets": {
